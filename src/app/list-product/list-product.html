@@ -1,0 +1,204 @@
+<div class="min-h-screen bg-white p-8">
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6 text-green-500">
+      <div>
+        <h1 class="text-3xl fw-bold ">
+          <i class="bi bi-box-seam-fill text-green-500"></i>
+          Product Management
+        </h1>
+        <p class="text-gray-500 mt-1">
+          <i class="bi bi-card-list"></i>
+          List of all available products
+        </p>
+      </div>
+
+      <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-5 font-semibold transition">
+        <i class="bi bi-plus-circle-fill"></i>
+        Add Product
+      </button>
+    </div>
+
+    <!-- Table Card -->
+    <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+
+      <div class="overflow-x-auto">
+
+        <table class="w-full">
+
+          <thead class="bg-indigo-600 text-white">
+
+            <tr class="text-center">
+
+              <th class="px-6 py-10">ID</th>
+              <th class="px-6 py-10">Image</th>
+              <th class="px-6 py-4">Product</th>
+              <th class="px-6 py-4">Price</th>
+              <th class="px-6 py-4">Stock</th>
+              <th class="px-6 py-4">Category</th>
+              <th class="px-6 py-4">Brand</th>
+              <th class="px-6 py-4">Description</th>
+              <th class="px-6 py-4">Actions</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+
+            <tr *ngFor="let product of products" class="border-b hover:bg-gray-50 transition duration-300 text-center">
+
+              <!-- ID -->
+              <td class="px-6 py-5 fw-semibold text-gray-700">
+                #{{ product.id }}
+              </td>
+              <td class="px-6 py-5 fw-semibold text-gray-700">
+                <img [src]="product.thumbnail" [alt]="product.title" class="w-16 h-16 rounded-xl object-cover shadow">
+
+              </td>
+
+              <!-- Product -->
+              <td class="px-10 py-5">
+
+                  <div>
+
+                    <p class="fw-bold text-gray-800 text-center">
+                      {{ product.title }}
+                    </p>
+
+                  </div>
+
+              </td>
+
+              <!-- Price -->
+              <td class="px-6 py-5">
+
+                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full fw-semibold">
+                  ${{ product.price }}
+                </span>
+
+              </td>
+
+              <!-- Stock -->
+              <td class="px-6 py-5">
+
+                <span class="px-3 py-1 rounded-full text-sm fw-semibold" [ngClass]="{
+                    'bg-green-100 text-green-700': product.stock > 0,
+                    'bg-red-100 text-red-700': product.stock == 0
+                  }">
+
+                  {{ product.stock }}
+
+                </span>
+
+              </td>
+
+              <!-- Category -->
+              <td class="px-6 py-5">
+                {{ product.category }}
+              </td>
+
+              <!-- Brand -->
+              <td class="px-6 py-5">
+                {{ product.brand }}
+              </td>
+
+              <!-- Description -->
+              <td class="px-6 py-5 max-w-xs">
+
+                <p class="line-clamp-2 text-gray-500">
+                  {{ product.description }}
+                </p>
+
+              </td>
+
+              <!-- Actions -->
+              <td class="px-6 py-5">
+
+                <div class="flex items-center gap-2">
+
+                  <button
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-5 fw-semibold transition flex items-center gap-2">
+
+                    <i class="bi bi-pencil-square"></i>
+
+                    Edit
+
+                  </button>
+
+                  <button
+                    class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-5 fw-semibold transition flex items-center gap-2">
+
+                    <i class="bi bi-trash-fill"></i>
+
+                    Delete
+
+                  </button>
+
+                </div>
+              </td>
+
+          </tbody>
+
+        </table>
+
+      </div>
+      
+
+    </div>
+    <!-- Pagination -->
+    <div class="flex justify-center items-center gap-3 mt-8 flex-wrap">
+    
+      <!-- First -->
+      <button
+        class="flex items-center gap-2 px-4 py-2 border border-blue-600 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition disabled:opacity-50 disabled:cursor-not-allowed"
+        (click)="firstPage()" [disabled]="currentPage === 1">
+    
+        <i class="bi bi-chevron-double-left"></i>
+        First
+    
+      </button>
+    
+      <!-- Previous -->
+      <button
+        class="flex items-center gap-2 px-4 py-2 border border-gray-400 text-gray-700 rounded-lg hover:bg-gray-100 transition disabled:opacity-50 disabled:cursor-not-allowed"
+        (click)="previousPage()" [disabled]="currentPage === 1">
+    
+        <i class="bi bi-chevron-left"></i>
+        Previous
+    
+      </button>
+    
+      <!-- Current Page -->
+      <div class="bg-indigo-600 text-white px-6 py-2 rounded-lg shadow font-semibold">
+        Page {{ currentPage }} of {{ totalPages }}
+      </div>
+    
+      <!-- Next -->
+      <button
+        class="flex items-center gap-2 px-4 py-2 border border-gray-400 text-gray-700 rounded-lg hover:bg-gray-100 transition disabled:opacity-50 disabled:cursor-not-allowed"
+        (click)="nextPage()" [disabled]="currentPage === totalPages">
+    
+        Next
+        <i class="bi bi-chevron-right"></i>
+    
+      </button>
+    
+      <!-- Last -->
+      <button
+        class="flex items-center gap-2 px-4 py-2 border border-blue-600 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition disabled:opacity-50 disabled:cursor-not-allowed"
+        (click)="lastPage()" [disabled]="currentPage === totalPages">
+    
+        Last
+        <i class="bi bi-chevron-double-right"></i>
+    
+      </button>
+    
+    </div>
+
+
+  </div>
+  
+</div>

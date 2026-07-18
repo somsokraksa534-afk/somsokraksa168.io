@@ -1,0 +1,254 @@
+<section class="min-h-screen flex items-center justify-center px-6 py-12">
+  <div
+    class="max-w-6xl w-full grid md:grid-cols-2 bg-white/10 backdrop-blur-lg rounded-3xl overflow-hidden shadow-2xl"
+  >
+    <!-- Left Side -->
+    <div class="p-10 text-white bg-green-600 rounded-3xl">
+      <h1 class="text-4xl font-bold mb-4">Let's Connect</h1>
+
+      <p class="text-green-100 leading-relaxed mb-5">
+        Have a project in mind or want to collaborate?
+      </p>
+
+      <div class="space-y-5">
+        <!-- Email -->
+        <div class="flex items-center gap-4">
+          <span class="material-icons bg-white/20 p-3 rounded-xl shadow-md"> mail </span>
+
+          <div>
+            <p class="font-semibold">Email</p>
+            <span class="text-green-100">yourmail@gmail.com</span>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="flex items-center gap-4">
+          <span class="material-icons bg-white/20 p-3 rounded-xl shadow-md"> call </span>
+
+          <div>
+            <p class="font-semibold">Phone</p>
+            <span class="text-green-100">+855 00 000 000</span>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="flex items-center gap-4">
+          <span class="material-icons bg-white/20 p-3 rounded-xl shadow-md"> location_on </span>
+
+          <div>
+            <p class="font-semibold">Location</p>
+            <span class="text-green-100">Cambodia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side Form -->
+    <div class="bg-white p-10 rounded-5 text-green-600">
+      <h2 class="text-3xl fw-bold mb-2">Send Message</h2>
+
+      <form class="space-y-5" (ngSubmit)="saveData()">
+        <!-- Full Name -->
+        <div>
+          <label class="font-bold">Full Name</label>
+
+          <div class="relative mt-2">
+            <span class="material-icons absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">
+              person
+            </span>
+
+            <input
+              type="text"
+              [(ngModel)]="contact.fullname"
+              name="fullname"
+              placeholder="Enter your full name"
+              required
+              class="w-full pl-14 pr-5 py-3 rounded-xl bg-gray-100 outline-none focus:ring-2 focus:ring-green-500 text-black"
+            />
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="font-bold">Email</label>
+
+          <div class="relative mt-2">
+            <span class="material-icons absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">
+              mail
+            </span>
+
+            <input
+              type="email"
+              [(ngModel)]="contact.email"
+              name="email"
+              placeholder="Enter your email"
+              required
+              class="w-full pl-14 pr-5 py-3 rounded-xl bg-gray-100 outline-none focus:ring-2 focus:ring-green-500 text-black"
+            />
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div>
+          <label class="font-bold">Phone</label>
+
+          <div class="relative mt-2">
+            <span class="material-icons absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">
+              call
+            </span>
+
+            <input
+              type="text"
+              [(ngModel)]="contact.phone"
+              name="phone"
+              required
+              placeholder="Enter phone number"
+              class="w-full pl-14 pr-5 py-3 rounded-xl bg-gray-100 outline-none focus:ring-2 focus:ring-green-500 text-black"
+            />
+          </div>
+        </div>
+
+        <!-- Message -->
+        <div>
+          <label class="font-bold">Message</label>
+
+          <div class="relative mt-2">
+            <span class="material-icons absolute left-4 top-4 text-gray-500"> chat </span>
+
+            <textarea
+              [(ngModel)]="contact.message"
+              name="message"
+              rows="5"
+              placeholder="Write your message..."
+              class="w-full pl-14 pr-5 py-3 rounded-xl bg-gray-100 text-black placeholder:text-gray-500 outline-none focus:ring-2 focus:ring-green-500 resize-none"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="w-full bg-green-600 text-white py-3 rounded-5 font-semibold hover:scale-105 duration-300 flex items-center justify-center gap-2"
+        >
+          <span class="material-icons">send</span>
+          {{ editindex === -1 ? 'Send Message' : 'Update Message' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-6 py-12">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div
+      *ngFor="let item of contacts; let i = index"
+      class="bg-white rounded-3xl border border-gray-100 p-6 shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between overflow-hidden relative group"
+    >
+      <!-- Top Gradient Line -->
+      <div
+        class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-green-400 via-emerald-500 to-teal-500"
+      ></div>
+
+      <!-- User Avatar -->
+      <div class="flex items-center gap-4 mb-6">
+        <div
+          class="w-16 h-16 rounded-2xl bg-green-100 flex items-center justify-center text-green-600"
+        >
+          <span class="material-icons text-4xl">person</span>
+        </div>
+
+        <div>
+          <h2 class="text-2xl fw-bold text-gray-800 uppercase">
+            {{ item.fullname }}
+          </h2>
+          <p class="text-sm text-gray-400">Contact Information</p>
+        </div>
+      </div>
+
+      <!-- Contact Details -->
+      <div class="space-y-5">
+        <!-- Email -->
+        <div class="flex items-start gap-4">
+          <div
+            class="w-11 h-11 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600"
+          >
+            <span class="material-icons">mail</span>
+          </div>
+
+          <div>
+            <p class="text-sm text-gray-400">Email</p>
+            <p class="text-gray-700 fw-medium break-all">
+              {{ item.email }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="flex items-start gap-4">
+          <div
+            class="w-11 h-11 rounded-xl bg-purple-100 flex items-center justify-center text-purple-600"
+          >
+            <span class="material-icons">call</span>
+          </div>
+
+          <div>
+            <p class="text-sm text-gray-400">Phone</p>
+            <p class="text-gray-700 fw-medium">
+              {{ item.phone }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Message -->
+        <div class="flex items-start gap-4">
+          <div
+            class="w-11 h-11 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600"
+          >
+            <span class="material-icons">chat</span>
+          </div>
+
+          <div>
+            <p class="text-sm text-gray-400">Message</p>
+            <p class="text-gray-700 leading-relaxed">
+              {{ item.message }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-4 mt-8">
+        <button
+          class="flex-1 py-3 rounded-xl bg-blue-500 hover:bg-blue-600 text-white font-medium flex items-center justify-center gap-2 transition duration-300 shadow-md hover:shadow-lg rounded-5"
+          (click)="editContact(i)"
+        >
+          <span class="material-icons text-[20px]">edit</span>
+          Edit
+        </button>
+
+        <button
+          class="flex-1 py-3 rounded-xl bg-red-500 hover:bg-red-600 text-white font-medium flex items-center justify-center gap-2 transition duration-300 shadow-md hover:shadow-lg rounded-5"
+          (click)="deleteContact(i)"
+        >
+          <span class="material-icons text-[20px]">delete</span>
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-gray-900 text-white mt-16">
+  <div class="max-w-7xl mx-auto px-6 py-8">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+      <div>
+        <h4 class="text-2xl font-bold text-green-400">Portfolio</h4>
+        <p class="text-gray-400 mt-2">Som Sokraksa | Junior Web Developer</p>
+      </div>
+
+      <div>
+        <p class="text-gray-400">© 2026 Created Portfolio</p>
+        <p class="text-gray-500 mt-2">somsokraksa534@gmail.com</p>
+      </div>
+    </div>
+  </div>
+</footer>
